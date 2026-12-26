@@ -1,4 +1,5 @@
 {
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
   "name": "iex",
   "rules": {
     "source": {
@@ -18,42 +19,53 @@
       }
     },
     "evaluation_block": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_default_prompt_line"
-          },
-          "named": true,
-          "value": "prompt_line"
-        },
-        {
-          "type": "REPEAT",
-          "content": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
             "type": "ALIAS",
             "content": {
               "type": "SYMBOL",
-              "name": "_cont_prompt_line"
+              "name": "_default_prompt_line"
             },
             "named": true,
             "value": "prompt_line"
-          }
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "result"
-            },
-            {
-              "type": "BLANK"
+          },
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_cont_prompt_line"
+              },
+              "named": true,
+              "value": "prompt_line"
             }
-          ]
-        }
-      ]
+          },
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "PATTERN",
+              "value": "\\r?\\n"
+            }
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "result"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        ]
+      }
     },
     "_default_prompt_line": {
       "type": "SEQ",
@@ -62,7 +74,7 @@
           "type": "ALIAS",
           "content": {
             "type": "PATTERN",
-            "value": "iex(\\([^\\)]+\\)\\d*)?>"
+            "value": "iex(\\([^\\)\\r\\n]+\\)\\d*)?>"
           },
           "named": true,
           "value": "prompt"
@@ -88,7 +100,7 @@
           "type": "ALIAS",
           "content": {
             "type": "PATTERN",
-            "value": "\\.\\.\\.(\\([^\\)]+\\)\\d*)?>"
+            "value": "\\.\\.\\.(\\([^\\)\\r\\n]+\\)\\d*)?>"
           },
           "named": true,
           "value": "prompt"
@@ -108,62 +120,14 @@
       ]
     },
     "expression": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "PATTERN",
-          "value": "[^\\r\\n]+"
-        },
-        {
-          "type": "PATTERN",
-          "value": "\\r?\\n"
-        }
-      ]
-    },
-    "result": {
       "type": "PREC_RIGHT",
       "value": 0,
       "content": {
         "type": "SEQ",
         "members": [
           {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "TOKEN",
-                "content": {
-                  "type": "PREC",
-                  "value": -1,
-                  "content": {
-                    "type": "PATTERN",
-                    "value": "[^\\r\\n]+"
-                  }
-                }
-              },
-              {
-                "type": "REPEAT",
-                "content": {
-                  "type": "SEQ",
-                  "members": [
-                    {
-                      "type": "PATTERN",
-                      "value": "\\r?\\n"
-                    },
-                    {
-                      "type": "TOKEN",
-                      "content": {
-                        "type": "PREC",
-                        "value": -1,
-                        "content": {
-                          "type": "PATTERN",
-                          "value": "[^\\r\\n]+"
-                        }
-                      }
-                    }
-                  ]
-                }
-              }
-            ]
+            "type": "PATTERN",
+            "value": "[^\\r\\n]+"
           },
           {
             "type": "CHOICE",
@@ -179,6 +143,46 @@
           }
         ]
       }
+    },
+    "result": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "SYMBOL",
+            "name": "_result_line"
+          },
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_result_line"
+                },
+                {
+                  "type": "PATTERN",
+                  "value": "\\r?\\n"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "_result_line": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": -1,
+        "content": {
+          "type": "PATTERN",
+          "value": "[^\\r\\n]+"
+        }
+      }
     }
   },
   "extras": [
@@ -191,6 +195,6 @@
   "precedences": [],
   "externals": [],
   "inline": [],
-  "supertypes": []
+  "supertypes": [],
+  "reserved": {}
 }
-

@@ -239,3 +239,65 @@ iex(1)> #(1)>
     (prompt_line
       (prompt)
       (expression))))
+
+================================================================================
+Missing newline on an expression
+================================================================================
+iex> 1 + 1
+--------------------------------------------------------------------------------
+
+(source
+  (evaluation_block
+    (prompt_line
+      (prompt)
+      (expression))))
+
+================================================================================
+Unclosed node name does not run across lines
+================================================================================
+iex> x
+iex(
+)> y
+
+--------------------------------------------------------------------------------
+
+(source
+  (evaluation_block
+    (prompt_line
+      (prompt)
+      (expression))
+    (result)))
+
+================================================================================
+Blank lines inside and before a result
+================================================================================
+iex> h Enum
+
+Enum
+
+Provides a set of algorithms.
+
+
+iex> IO.puts("\nx")
+
+x
+:ok
+
+iex> 1
+--------------------------------------------------------------------------------
+
+(source
+  (evaluation_block
+    (prompt_line
+      (prompt)
+      (expression))
+    (result))
+  (evaluation_block
+    (prompt_line
+      (prompt)
+      (expression))
+    (result))
+  (evaluation_block
+    (prompt_line
+      (prompt)
+      (expression))))

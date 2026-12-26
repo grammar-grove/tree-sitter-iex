@@ -1,0 +1,14 @@
+tree-sitter-iex
+
+This product includes tree-sitter-iex by Jonatan Kłosko, Michael Davis and contributors
+(https://github.com/elixir-lang/tree-sitter-iex), licensed under the Apache License, Version 2.0; see
+LICENSE-Apache-2.0.
+
+Modifications were made to upstream's files after commit 39f20bb51f502e32058684e893c0c0b00bb2332c:
+
+- grammar.js: blank lines inside and before a result, a last expression without a line break, and node names that do not
+  run across lines.
+- test/: cases for the above.
+- tree-sitter.json: added. The files under src/ are generated.
+
+The modifications are licensed under the MIT License; see LICENSE.
